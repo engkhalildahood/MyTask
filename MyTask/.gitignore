@@ -1,0 +1,8 @@
+### Create task with empty title
+POST {{MyTask_HostAddress}}/api/tasks
+Content-Type: application/json
+
+{
+  "title": "",
+  "description": "Testing validation"
+}

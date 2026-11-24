@@ -1,0 +1,6 @@
+<Solution>
+  <Project Path="Domain/MyTasks.Domain.csproj" />
+  <Project Path="MyTask/MyTask.csproj" />
+  <Project Path="MyTasks.Application/MyTasks.Application.csproj" />
+  <Project Path="MyTasks.Infrastructure/MyTasks.Infrastructure.csproj" />
+</Solution>

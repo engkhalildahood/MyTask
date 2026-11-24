@@ -1,0 +1,48 @@
+
+@MyTask_HostAddress = http://localhost:5284
+
+### Get all tasks
+GET {{MyTask_HostAddress}}/api/tasks
+
+### Get task by ID
+GET {{MyTask_HostAddress}}/api/tasks/1
+
+### Create task
+POST {{MyTask_HostAddress}}/api/tasks
+Content-Type: application/json
+
+{
+  "title": "Learn ASP.NET Core",
+  "description": "Complete MyTasks project"
+}
+
+### Update task
+PUT {{MyTask_HostAddress}}/api/tasks/1
+Content-Type: application/json
+
+{
+  "title": "Learn ASP.NET Core",
+  "description": "Complete and test MyTasks API",
+  "isCompleted": true
+}
+
+### Delete task
+DELETE {{MyTask_HostAddress}}/api/tasks/1
+
+### Get completed tasks
+GET {{MyTask_HostAddress}}/api/tasks/completed
+
+### Get pending tasks
+GET {{MyTask_HostAddress}}/api/tasks/not-completed
+
+### Search tasks
+GET {{MyTask_HostAddress}}/api/tasks/search?title=Learn
+
+### Create task with empty title
+POST {{MyTask_HostAddress}}/api/tasks
+Content-Type: application/json
+
+{
+  "title": "",
+  "description": "Testing validation"
+}
