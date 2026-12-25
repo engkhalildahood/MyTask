@@ -3,4 +3,5 @@
   <Project Path="MyTask/MyTask.csproj" />
   <Project Path="MyTasks.Application/MyTasks.Application.csproj" />
   <Project Path="MyTasks.Infrastructure/MyTasks.Infrastructure.csproj" />
+  <Project Path="MyTasks.Tests/MyTasks.Tests.csproj" />
 </Solution>
