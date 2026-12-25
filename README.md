@@ -1,45 +1,87 @@
 # MyTasks API
 
-A Task Management RESTful API built with ASP.NET Core.
+A RESTful API for managing tasks, built with ASP.NET Core and Entity Framework Core on .NET 10.
 
-## Technologies
-- C#
-- ASP.NET Core Web API
-- Entity Framework Core
-- SQL Server
-
-## Architecture
-The solution follows a layered architecture:
-- **Domain:** Contains the TaskItem entity.
-- **Application:** Contains DTOs and service interfaces.
-- **Infrastructure:** Handles database access and service implementation.
-- **API:** Exposes RESTful endpoints.
+![.NET 10](https://img.shields.io/badge/.NET-10-512BD4?logo=dotnet&logoColor=white)
+![EF Core](https://img.shields.io/badge/EF_Core-10-6D4D60)
+![SQL Server](https://img.shields.io/badge/SQL_Server-A3663F)
 
 ## Features
-- Create, read, update, and delete tasks.
-- Get completed and pending tasks.
-- Search tasks by title.
-- Input validation.
 
-## Database Setup
-1. Make sure SQL Server is installed.
-2. Update the connection string in `appsettings.Development.json` if needed.
-3. Run the database migration using Package Manager Console:
+- Create, read, update and delete tasks
+- List completed or pending tasks
+- Search tasks by title
+- Input validation with clear error messages
+- Correct HTTP status codes: `200`, `201`, `204`, `400` and `404`
 
-   `Update-Database -Project MyTasks.Infrastructure -StartupProject MyTask`
+## Architecture
 
-## Run the Project
-Open the solution in Visual Studio and run the `MyTask` API project.
+```mermaid
+flowchart LR
+    Client --> API["API<br/>TasksController"]
+    API --> App["Application<br/>ITaskService, DTOs"]
+    Infra["Infrastructure<br/>TaskService, AppDbContext"] -. implements .-> App
+    Infra --> Domain["Domain<br/>TaskItem"]
+    Infra --> DB[(SQL Server)]
+```
 
-## API Endpoints
+| Project | Responsibility |
+|---|---|
+| `Domain` | The `TaskItem` entity |
+| `MyTasks.Application` | DTOs and the `ITaskService` interface |
+| `MyTasks.Infrastructure` | `AppDbContext`, migrations and the `TaskService` implementation |
+| `MyTask` | Controllers, dependency injection and configuration |
+
+The controller depends on `ITaskService`, not on the database, so the data access can change without touching the endpoints.
+
+## Endpoints
 
 | Method | Endpoint | Description |
 |---|---|---|
 | GET | `/api/tasks` | Get all tasks |
-| GET | `/api/tasks/{id}` | Get task by ID |
+| GET | `/api/tasks/{id}` | Get a task by ID |
 | POST | `/api/tasks` | Create a task |
 | PUT | `/api/tasks/{id}` | Update a task |
 | DELETE | `/api/tasks/{id}` | Delete a task |
 | GET | `/api/tasks/completed` | Get completed tasks |
 | GET | `/api/tasks/not-completed` | Get pending tasks |
 | GET | `/api/tasks/search?title=Learn` | Search tasks by title |
+
+### Example
+
+```http
+POST /api/tasks
+Content-Type: application/json
+
+{
+  "title": "Learn EF Core",
+  "description": "Finish the migrations chapter"
+}
+```
+
+Response: `201 Created`
+
+```json
+{
+  "id": 1,
+  "title": "Learn EF Core",
+  "description": "Finish the migrations chapter",
+  "isCompleted": false,
+  "createdAt": "2026-11-24T12:00:00Z"
+}
+```
+
+## Getting started
+
+You need the .NET 10 SDK and SQL Server.
+
+1. Clone the repository:
+   ```bash
+   git clone https://github.com/engkhalildahood/MyTask.git
+   ```
+2. Update the connection string in `MyTask/appsettings.Development.json` if needed.
+3. Create the database from the Package Manager Console in Visual Studio:
+   ```powershell
+   Update-Database -Project MyTasks.Infrastructure -StartupProject MyTask
+   ```
+4. Run the `MyTask` project.
