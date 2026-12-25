@@ -2,6 +2,7 @@
 
 A RESTful API for managing tasks, built with ASP.NET Core and Entity Framework Core on .NET 10.
 
+[![CI](https://github.com/engkhalildahood/MyTask/actions/workflows/ci.yml/badge.svg)](https://github.com/engkhalildahood/MyTask/actions/workflows/ci.yml)
 ![.NET 10](https://img.shields.io/badge/.NET-10-512BD4?logo=dotnet&logoColor=white)
 ![EF Core](https://img.shields.io/badge/EF_Core-10-6D4D60)
 ![SQL Server](https://img.shields.io/badge/SQL_Server-A3663F)
@@ -31,6 +32,7 @@ flowchart LR
 | `MyTasks.Application` | DTOs and the `ITaskService` interface |
 | `MyTasks.Infrastructure` | `AppDbContext`, migrations and the `TaskService` implementation |
 | `MyTask` | Controllers, dependency injection and configuration |
+| `MyTasks.Tests` | xUnit tests for the service and the validation rules |
 
 The controller depends on `ITaskService`, not on the database, so the data access can change without touching the endpoints.
 
@@ -85,3 +87,11 @@ You need the .NET 10 SDK and SQL Server.
    Update-Database -Project MyTasks.Infrastructure -StartupProject MyTask
    ```
 4. Run the `MyTask` project.
+
+## Tests
+
+```bash
+dotnet test MyTasks.Tests
+```
+
+The tests cover creating, reading, updating, deleting, filtering and searching tasks. They also check missing IDs and the exact limits of the validation rules. GitHub Actions builds the solution and runs them on every push and pull request.
